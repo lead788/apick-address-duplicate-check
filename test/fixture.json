@@ -1,0 +1,38 @@
+{
+  "sampleKind": "csv",
+  "sampleFile": "sample.csv",
+  "column": "주소A",
+  "sampleCsv": "주소A,주소B\r\n서울 강남구 역삼동 808,서울특별시 강남구 역삼동 808번지\r\n",
+  "sampleValues": [
+    "서울 강남구 역삼동 808"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/geo_compare_address": {
+      "same": true,
+      "distanceM": 0,
+      "cost": 10
+    }
+  },
+  "expect": {
+    "동일 여부": "Y"
+  },
+  "expectedRows": [
+    {
+      "입력값": "서울 강남구 역삼동 808",
+      "주소B": "서울특별시 강남구 역삼동 808번지",
+      "동일 여부": "Y",
+      "거리(m)": 0,
+      "응답 요약": "{\"same\":true,\"distanceM\":0,\"cost\":10}",
+      "처리상태": "완료",
+      "플래그": "중복 후보"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/geo_compare_address"
+  ],
+  "expectedFirstParams": {
+    "addressA": "서울 강남구 역삼동 808",
+    "addressB": "서울특별시 강남구 역삼동 808번지"
+  }
+}

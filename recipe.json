@@ -1,0 +1,75 @@
+{
+  "id": "apick-address-duplicate-check",
+  "bin": "address-duplicate-check",
+  "title": "주소 중복·동일 여부 비교",
+  "description": "두 주소 열을 비교해 같은 장소인지 판정합니다. 고객 DB 병합·중복 제거에 씁니다.",
+  "usage": "<파일.csv|값...>",
+  "input": {
+    "type": "csv",
+    "column": "주소A",
+    "alias": [],
+    "normalize": "trim"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/geo_compare_address",
+      "params": {
+        "addressA": "{input}",
+        "addressB": "{col.주소B}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "주소B",
+      "path": [
+        "$extra",
+        "주소B"
+      ]
+    },
+    {
+      "name": "동일 여부",
+      "path": [
+        "same",
+        "isSame",
+        "match",
+        "matched"
+      ],
+      "fmt": "yn"
+    },
+    {
+      "name": "거리(m)",
+      "path": [
+        "distanceM",
+        "distance"
+      ]
+    },
+    {
+      "name": "응답 요약",
+      "path": [
+        "$raw"
+      ],
+      "fmt": "cut:100"
+    }
+  ],
+  "flags": [
+    {
+      "label": "중복 후보",
+      "when": [
+        {
+          "col": "동일 여부",
+          "op": "eq",
+          "value": "Y"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "type": "flagged",
+      "title": "중복 후보"
+    }
+  ]
+}
